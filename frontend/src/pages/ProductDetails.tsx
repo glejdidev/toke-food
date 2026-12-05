@@ -7,7 +7,7 @@ const ProductDetails = () => {
   if (!product) {
     return <h1>Produkti nuk u gjet</h1>;
   }
-  const isOutOfStock = product.stock <= 0 || !product.isAvailable;
+  const isOutOfStock = product.variants.stock <= 0 || !product.isAvailable;
   return (
     <main className="py-12 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
@@ -22,7 +22,7 @@ const ProductDetails = () => {
           <div className="flex flex-col gap-4 md:gap-6">
             <h1 className="text-3xl md:text-4xl font-semibold text-brand font-heading">{product.name}</h1>
             <p className="text-gray-600 text-base leading-relaxed">{product.description}</p>
-            <p className="text-2xl font-semibold text-brand">{product.price} Lekë</p>
+            <p className="text-2xl font-semibold text-brand">{product.variants.price} Lekë</p>
             {isOutOfStock && 
             (<p className="text-sm font-medium text-red-600">
               Nuk ka stok</p>
